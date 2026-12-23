@@ -14,7 +14,7 @@
    2) 앱이 없으면: Play 스토어로 보내되 referrer 에 g=…&c=… 를 실어, 설치 뒤 첫 실행에 그 방으로 가게 한다.
    3) 자동으로 안 되는 브라우저(카톡 안 브라우저 등)를 위해 큰 버튼 둘을 보여 준다.
 
-  ☠️ 앱 쪽(JoinLink.kt)과 모양이 같아야 한다 — g 는 reversi|omok|chess|baseball|yut|wake|sudoku|janggi, c 는 6자리 숫자.
+  ☠️ 앱 쪽(JoinLink.kt)과 모양이 같아야 한다 — g 는 reversi|omok|chess|baseball|yut|wake|sudoku|janggi|baduk, c 는 6자리 숫자.
 -->
 <style>
   body{margin:0;background:#2b1d12;color:#f3e1b8;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;
@@ -44,14 +44,14 @@
   // 🌐 브라우저 언어가 한국어면 한국어, 아니면 영어 (앱 문구와 같은 갈래)
   var ko = /^ko/i.test(navigator.language || "");
   var T = ko ? {
-    games: {reversi:"리버시", omok:"오목", chess:"체스", baseball:"숫자야구", yut:"윷놀이", wake:"일어나!", sudoku:"스도쿠", janggi:"장기"},
+    games: {reversi:"리버시", omok:"오목", chess:"체스", baseball:"숫자야구", yut:"윷놀이", wake:"일어나!", sudoku:"스도쿠", janggi:"장기", baduk:"바둑"},
     opening: "초대를 여는 중…", invited: function(g){ return g + " 한판에 초대받았어요!"; },
     bad: "초대 링크가 올바르지 않아요. 앱에서 방 코드를 직접 넣어 주세요.",
     open: "앱에서 바로 참가", install: "앱이 없어요 — 설치하고 참가",
     hint: "앱이 있는데 안 열리면, 이 페이지를 크롬에서 열어 주세요.",
     pcHint: "💻 PC에서는 앱을 바로 설치할 수 없어요. 휴대폰에서 이 링크를 열거나, 폰의 한판해 앱에 위 코드를 직접 넣어 참가하세요. (PC로 하려면 안드로이드 에뮬레이터가 필요해요.)"
   } : {
-    games: {reversi:"Reversi", omok:"Omok", chess:"Chess", baseball:"Number Baseball", yut:"Yut Nori", wake:"Wake Up!", sudoku:"Sudoku", janggi:"Janggi"},
+    games: {reversi:"Reversi", omok:"Omok", chess:"Chess", baseball:"Number Baseball", yut:"Yut Nori", wake:"Wake Up!", sudoku:"Sudoku", janggi:"Janggi", baduk:"Go (Baduk)"},
     opening: "Opening your invite…", invited: function(g){ return "You're invited to a round of " + g + "!"; },
     bad: "This invite link isn't valid. Please enter the room code in the app.",
     open: "Join in the app", install: "Don't have the app? Install and join",
